@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="VG Auto Center">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="App da VG Auto Center: agende serviços, acompanhe a troca de óleo do seu carro, compre peças com entrega rápida em Santarém e fale com a equipe VG.">
-<meta name="vg-build" content="b5742b85db">
+<meta name="vg-build" content="ea194f3421">
 <meta property="og:type" content="website"><meta property="og:title" content="VG Auto Center"><meta property="og:description" content="Seu carro em dia, na palma da mão: troca de óleo, agendamento, peças com entrega e a equipe VG no app."><meta property="og:image" content="https://gb9marketing-ui.github.io/vg-auto-center/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <title>VG Auto Center</title>
 <link rel="icon" href="img/icone-64.png"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="manifest.webmanifest">
@@ -584,6 +584,19 @@ html.teclado .abas{transform:translateY(140%);opacity:0;pointer-events:none}
 }
 #app.chegando{animation:appChega 1s var(--ease) both}
 @keyframes appChega{from{opacity:0;transform:scale(1.06)}}
+/* ---------- inteligência do app e integrações ---------- */
+.giro{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.16);border-top-color:#ff2149;animation:giro .8s linear infinite;flex:none}
+@keyframes giro{to{transform:rotate(360deg)}}
+.pill.ia{background:linear-gradient(135deg,rgba(255,33,73,.24),rgba(191,90,242,.24));color:#ffd6df;border:1px solid rgba(255,90,120,.35);display:inline-flex;gap:5px;align-items:center}
+.pill.urg-vm{background:rgba(255,33,73,.16);color:#ff6b86}.pill.urg-ou{background:rgba(255,159,10,.16);color:#ffc15e}.pill.urg-gr{background:rgba(48,209,88,.16);color:#5be38a}
+.ia-card{background:linear-gradient(160deg,rgba(255,33,73,.11),rgba(20,20,23,.92) 46%);border:1px solid rgba(255,90,120,.22)}
+.ia-causa{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.ia-causa:first-of-type{border-top:0}.ia-causa b{font-size:15px}.ia-causa small{margin-left:8px;color:#ff9fb2;font-size:12px;font-weight:600}
+.ia-roda{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05)}.ia-roda svg{flex:none;margin-top:1px}
+.ia-dicas{background:linear-gradient(160deg,rgba(191,90,242,.11),rgba(20,20,23,.92) 50%);border:1px solid rgba(191,90,242,.24)}
+.plano-vazio{margin:0 16px;padding:18px;border-radius:22px;background:rgba(255,255,255,.04);display:flex;gap:10px;align-items:center}
+.int-st{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;flex:none}.int-st.on{background:rgba(48,209,88,.16);color:#5be38a}.int-st.off{background:rgba(255,159,10,.14);color:#ffc15e}
+
+.btn.bt-2l{height:auto;min-height:56px;padding:9px 18px;white-space:normal;text-align:left}.btn.bt-2l span{display:flex;flex-direction:column;line-height:1.2}.btn.bt-2l small{font-size:13px;font-weight:500;color:var(--tx2);margin-top:2px}
 </style>
 </head>
 <body>
@@ -1302,7 +1315,7 @@ T.carro = () => ({
     c.innerHTML = `${S.carros.length > 1 ? `<div class="chips mb8">${S.carros.map((x, i) => `<button class="chip ${i === S.carro ? 'on' : ''}" data-car="${i}">${h(x.modelo)} · ${h(x.placa)}</button>`).join('')}</div>` : ''}
     <div class="palco"><div class="chao2"></div>${car.foto ? `<img class="foto carro-in" src="${h(car.foto)}" alt="Foto do carro">` : `<div class="carro-in">${carroSVG(car.cor, tipoCarro(car))}</div>`}</div>
     <div class="pad"><div class="cromo" style="font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.06">${h(car.marca)} ${h(car.modelo)}</div><div class="fl mt8" style="justify-content:space-between"><div class="muted" style="font-size:15px">${h(car.versao || '')}</div>${placaHTML(car.placa)}</div></div>
-    <div class="ficha mt16"><div><small>Ano</small><b>${h(car.ano_fab ? car.ano_fab + '/' + car.ano_modelo : car.ano_modelo || '—')}</b></div><div><small>Combustível</small><b>${h(car.combustivel || '—')}</b></div><div><small>Cor</small><b><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${corHex(car.cor)};margin-right:5px;box-shadow:0 0 0 1px rgba(255,255,255,.3)"></span>${h(car.cor || '—')}</b></div></div>
+    <div class="ficha mt16"><div><small>Ano</small><b>${h(car.ano_fab ? car.ano_fab + '/' + car.ano_modelo : car.ano_modelo || '—')}</b></div><div><small>Combustível</small><b>${h(car.combustivel || '—')}</b></div><div><small>Cor</small><b><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${corHex(car.cor)};margin-right:5px;box-shadow:0 0 0 1px rgba(255,255,255,.3)"></span>${h(car.cor || '—')}</b></div></div>${car.fipe_valor ? `<div class="c tiny muted mt8">Valor na tabela FIPE: <b style="color:var(--tx)">${BRL(car.fipe_valor)}</b></div>` : ''}
     <div class="sec"><div class="card" style="margin:0 16px"><div class="odometro">${ic3('velocimetro', 'vm', 60)}<div class="fl1"><div class="tiny muted">Quilometragem atual</div><div class="km"><span id="km-c">0</span><small>km</small></div></div></div><div class="fl mt12"><div class="tiny muted fl1">${car.km_em ? 'Atualizada ' + tempoAtras(car.km_em) : 'Atualize sempre que puder: o app calcula a próxima troca pela quilometragem também.'}</div><button class="btn pri sm" data-a="km">Atualizar</button></div></div></div>
     <div class="sec"><div class="sech"><h2>Troca de óleo</h2>${o ? '<a data-a="oleo">Registrar troca</a>' : ''}</div>
     ${o ? `<div class="adesivo" id="adesivo"><div class="cab"><img src="img/logo-vg.svg" alt="VG Auto Center"><span>PRÓXIMA TROCA DE ÓLEO</span></div>
@@ -1312,10 +1325,12 @@ T.carro = () => ({
       <div class="rod" style="margin-top:4px"><span>Feita em ${fmtData(o.data)} com ${KM(o.km)} km${o.na_vg ? ' · na VG' : ''}</span></div></div>
       ${o.status !== 'ok' ? `<div class="alerta-oleo">${ic('alerta', 20)}<span class="fl1">${o.dias_rest < 0 || o.km_rest < 0 ? 'Sua troca de óleo venceu. Agende agora para proteger o motor.' : `Faltam ${o.dias_rest} dias${o.km_rest != null ? ' ou ' + KM(o.km_rest) + ' km' : ''} para a troca.`}</span><button class="btn pri sm" data-a="agendar" data-s="oleo" data-c="${h(car.id)}">Agendar</button></div>` : `<div class="card mt12" style="margin:12px 16px 0;display:flex;gap:14px;align-items:center"><div class="anel"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="fundo" cx="32" cy="32" r="26"/><circle class="val" cx="32" cy="32" r="26" stroke="${pct > 80 ? '#ff2a4f' : pct > 60 ? '#ffd60a' : '#30d158'}" stroke-dasharray="${per}" stroke-dashoffset="${per}" data-fim="${per * (pct / 100)}"/></svg><b>${Math.round(100 - pct)}%</b></div><div class="fl1"><b>Vida útil do óleo</b><div class="tiny muted">${o.dias_rest} dias${o.km_rest != null ? ' ou ' + KM(o.km_rest) + ' km' : ''} até a próxima troca${o.estimativa ? '. Pelo seu uso, deve vencer por volta de ' + fmtData(o.estimativa) : ''}.</div></div></div>`}`
       : `<div class="card vermelho" style="margin:0 16px"><div class="fl">${ic3('gota', 'ou', 54)}<div class="fl1"><b>Registre sua última troca</b><div class="tiny muted">O app vira o adesivo do para-brisa: avisa quando estiver perto da próxima.</div></div></div><button class="btn pri full mt12" data-a="oleo">Registrar troca de óleo</button></div>`}</div>
+    <div class="sec" id="plano-sec"><div class="sech"><h2>Plano de manutenção</h2><span class="pill ia">${ic('brilho', 14, 2.2)} Inteligente</span></div><div id="plano"><div class="plano-vazio"><span class="giro"></span><span class="tiny muted">Montando o plano do seu ${h(car.modelo)}…</span></div></div></div>
     <div class="sec"><button class="card toque" data-a="suporte" data-c="${h(car.id)}" style="display:flex;gap:14px;align-items:center;margin:0 16px;width:calc(100% - 32px);text-align:left;color:var(--tx);background:linear-gradient(140deg,#1d0a0e,#141417 55%)">${ic3('som', 'vm', 58)}<div class="fl1"><b>Algo estranho no carro?</b><div class="tiny muted">Barulho, luz no painel ou vazamento: fale agora com a equipe VG.</div></div>${ic('seta', 18)}</button></div>
     <div class="sec"><div class="lista">${[['agendar', 'calendario', '#30d158', 'Agendar serviço para este carro'], ['foto-carro', 'camera', '#0a84ff', car.foto ? 'Trocar a foto do carro' : 'Usar uma foto do meu carro'], ['editar-carro', 'lapis', '#8e8e93', 'Corrigir dados do carro'], ['remover-carro', 'lixo', '#ff453a', 'Remover este carro']].map(([a, i, cor, n]) => `<button class="li" data-a="${a}" data-c="${h(car.id)}"><span class="ic" style="background:${cor}">${ic(i, 17, 2)}</span><span class="tx"><b>${n}</b></span>${ic('seta', 16)}</button>`).join('')}</div></div>
     <div class="sec"><div class="sech"><h2>Histórico</h2></div>${(hist.eventos || []).length ? `<div class="linha-tempo">${hist.eventos.map(ev => `<div class="ev"><i style="${ev.tipo === 'oleo' ? 'color:#ff9f0a' : ev.tipo === 'servico' ? 'color:#30d158' : ''}">${ic({ oleo: 'gota', servico: 'chave', km: 'velocimetro', carro: 'carro' }[ev.tipo] || 'info', 16, 2)}</i><div><b>${h(ev.titulo)}</b><span>${h(ev.texto || '')} · ${fmtData(ymd(new Date(ev.data)))}</span></div></div>`).join('')}</div>` : '<p class="pad muted tiny">Os serviços e as trocas de óleo deste carro aparecem aqui.</p>'}</div>`;
     contar($('#km-c', c), car.km); animarAnel(c);
+    api('/ia/plano/' + car.id).then(d => { const el = $('#plano', c); if (el) el.innerHTML = planoHTML(d, car); }).catch(() => { const el = $('#plano-sec', c); if (el) el.remove(); });
     if (o && t.p.colou) { $('#adesivo', c).classList.add('cola'); t.p.colou = 0; }
     c.onclick = e => { const b = e.target.closest('[data-car]'); if (b) { S.carro = +b.dataset.car; hap('sel'); t.render(true); } };
   },
@@ -1329,6 +1344,22 @@ T.carro = () => ({
   },
   aoVoltar: t => t.render(true)
 });
+function planoHTML(d, car) {
+  return `<div class="lista">${(d.itens || []).map(x => `<div class="li"><span style="width:44px;height:44px;flex:none">${arteServ(x.servico)}</span><span class="tx"><b>${h(x.titulo)}</b><span>${h(x.quando)} · ${h(x.motivo)}</span></span><button class="btn sm sec" data-a="agendar" data-s="${h(x.servico)}" data-c="${h(car.id)}">Agendar</button></div>`).join('')}</div>
+  ${d.dicas && d.dicas.length ? `<div class="card ia-dicas" style="margin:12px 16px 0"><div class="fl" style="gap:8px;align-items:center">${ic('brilho', 18, 2.2)}<b>Atenção especial no seu ${h(car.modelo)}</b></div>${d.dicas.map(x => `<div class="mt12"><b style="font-size:14px">${h(x.titulo)}</b><div class="tiny muted" style="margin-top:3px;line-height:1.4">${h(x.texto)}</div></div>`).join('')}</div>` : ''}
+  <p class="rodape">${h(d.aviso || '')}</p>`;
+}
+function cartaoIA(a) {
+  const ur = { alta: ['Urgência alta', 'vm'], media: ['Urgência média', 'ou'], baixa: ['Urgência baixa', 'gr'] }[a.urgencia] || ['Urgência média', 'ou'];
+  const roda = { sim: 'Pode rodar normalmente até a avaliação.', 'com cuidado': 'Pode rodar com cuidado, só até a oficina.', nao: 'Melhor não rodar. A VG pode orientar o guincho.' }[a.pode_rodar] || '';
+  const sv = a.servico && ((S.cfg && S.cfg.servicos) || []).find(s => s.id === a.servico), chance = { alta: 'mais provável', media: 'possível', baixa: 'menos provável' };
+  return `<div class="card ia-card entra" style="margin:12px 16px 0"><div class="fl" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="pill ia">${ic('brilho', 14, 2.2)} Pré-análise</span><span class="pill urg-${ur[1]}">${ur[0]}</span></div>
+  ${a.resumo ? `<p style="margin:12px 0 4px;font-weight:600;line-height:1.35">${h(a.resumo)}</p>` : ''}
+  ${(a.causas || []).map(x => `<div class="ia-causa"><b>${h(x.nome)}</b><small>${chance[x.chance] || 'possível'}</small>${x.explicacao ? `<div class="tiny muted" style="margin-top:2px">${h(x.explicacao)}</div>` : ''}</div>`).join('')}
+  ${roda ? `<div class="ia-roda tiny">${ic(a.pode_rodar === 'nao' ? 'alerta' : 'info', 16, 2.2)}<span>${h(roda)}</span></div>` : ''}${a.dica ? `<div class="tiny muted mt8">${h(a.dica)}</div>` : ''}
+  ${sv ? `<button class="btn sec full mt12 bt-2l" data-a="agendar" data-s="${h(sv.id)}">${ic('calendario', 20)}<span>Agendar<small>${h(sv.nome)}</small></span></button>` : ''}
+  <p class="tiny muted mt8" style="opacity:.75">Pré-análise automática. Um mecânico da VG confirma quando você enviar.</p></div>`;
+}
 function escolherFoto(fn, aceita = 'image/*') {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = aceita;
   inp.onchange = async () => { try { const f = await lerArquivo(inp.files[0]); if (f) await fn(f); } catch (e) { erro(e); } }; inp.click();
@@ -1379,10 +1410,10 @@ T.novoCarro = p => ({
   async montar(c, t) {
     const ed = p.editar ? S.carros.find(x => x.id === p.editar) : null;
     if (ed) return formManual(c, t, ed);
-    c.innerHTML = `<div class="c" style="padding:8px 24px 0"><h2 class="h2">${p.boasVindas ? 'Agora, seu carro' : 'Qual é a placa?'}</h2><p class="muted" style="margin:6px 0 22px">Digite a placa e a gente puxa modelo, versão, ano e cor.</p></div>
+    c.innerHTML = `<div class="c" style="padding:8px 24px 0"><h2 class="h2">${p.boasVindas ? 'Agora, seu carro' : 'Qual é a placa?'}</h2><p class="muted" style="margin:6px 0 22px">Digite ou fotografe a placa. A gente busca na base nacional e já salva modelo, versão, ano, cor e valor FIPE.</p></div>
     <div style="display:flex;justify-content:center;position:relative" id="pl-box">${placaHTML('', { grande: true, vazio: true })}<input id="pl-in" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="8" aria-label="Placa do carro" style="position:absolute;inset:0;opacity:0;font-size:16px;width:100%"></div>
     <p class="c tiny muted mt12" id="pl-dica">Placa Mercosul (ABC1D23) ou antiga (ABC-1234)</p><div id="pl-res"></div>
-    <div class="c mt16"><button class="btn ghost" id="pl-manual">Prefiro digitar os dados</button></div>`;
+    <div class="c mt16 col" id="pl-opc" style="align-items:center;gap:6px"><button class="btn sec" id="pl-foto">${ic('camera', 20)} Ler a placa com a câmera</button><button class="btn ghost" id="pl-manual">Prefiro digitar os dados</button></div>`;
     const inp = $('#pl-in', c), box = $('#pl-box', c); let ant = '', busca = 0;
     setTimeout(() => inp.focus(), 520); box.addEventListener('click', () => inp.focus());
     inp.addEventListener('input', () => {
@@ -1394,16 +1425,18 @@ T.novoCarro = p => ({
       inp.blur(); $('.placa', box).classList.add('lendo'); $('#pl-dica', c).textContent = 'Consultando a placa…'; $('#pl-res', c).innerHTML = '';
       try {
         const v = await api('/placa/' + placa); $('.placa', box).classList.remove('lendo'); hap('ok'); $('#pl-dica', c).textContent = 'Encontramos seu carro';
+        const opc = $('#pl-opc', c); if (opc) opc.style.display = 'none';
         $('#pl-res', c).innerHTML = `<div class="card borda entra" style="margin:18px 16px 0"><div style="height:130px;margin:-6px -8px 4px" class="carro-in">${carroSVG(v.cor, tipoCarro(v))}</div><div style="font-size:24px;font-weight:800;letter-spacing:-.02em">${h(v.marca)} ${h(v.modelo)}</div><div class="muted tiny">${h([v.versao, v.ano_fab && v.ano_modelo ? v.ano_fab + '/' + v.ano_modelo : v.ano_modelo].filter(Boolean).join(' · '))}</div>
-        <div class="fl mt12" style="flex-wrap:wrap;gap:6px">${[v.cor, v.combustivel, v.cidade && v.uf ? v.cidade + '/' + v.uf : ''].filter(Boolean).map(x => `<span class="pill cz">${h(x)}</span>`).join('')}</div>
-        <label class="campo mt16" style="margin:16px 0 0"><span>Quilometragem atual (opcional)</span><input id="pl-km" inputmode="numeric" placeholder="Olhe no painel do carro"></label>
-        <div class="col mt16"><button class="btn pri full" id="pl-ok">${ic('check', 20, 2.6)} É o meu carro</button><button class="btn sec full" id="pl-cor">Corrigir algum dado</button></div></div>`;
-        $('#pl-km', c).addEventListener('input', e => { const n = onlyNum(e.target.value).slice(0, 7); e.target.value = n ? KM(+n) : ''; });
-        $('#pl-ok', c).onclick = e => comBotao(e.currentTarget, () => salvarCarro({ ...v, placa, km: +onlyNum($('#pl-km', c).value) || 0 }));
-        $('#pl-cor', c).onclick = () => formManual(c, t, { ...v, placa });
+        <div class="fl mt12" style="flex-wrap:wrap;gap:6px">${[v.cor, v.combustivel, v.cidade && v.uf ? v.cidade + '/' + v.uf : ''].filter(Boolean).map(x => `<span class="pill cz">${h(x)}</span>`).join('')}${v.fipe_valor ? `<span class="pill cz">FIPE ${BRL(v.fipe_valor)}</span>` : ''}</div>
+        <div class="fl mt16" id="pl-salva" style="gap:10px;align-items:center"><span class="giro"></span><b style="font-size:15px">Salvando no seu cadastro…</b></div>
+        <div class="c mt12"><button class="btn ghost sm" id="pl-cor">Não é o meu carro? Corrigir</button></div></div>`;
+        let parou = false; $('#pl-cor', c).onclick = () => { parou = true; formManual(c, t, { ...v, placa }); };
+        await espera(1300); if (parou || !c.isConnected) return;
+        try { await salvarCarro({ ...v, placa }); } catch (e2) { $('#pl-salva', c).innerHTML = `<span class="tiny" style="color:#ff8ba0">${h(e2.message || 'Não deu para salvar. Tente de novo.')}</span>`; if (opc) opc.style.display = ''; ant = ''; }
       } catch (er) { $('.placa', box).classList.remove('lendo'); $('#pl-dica', c).textContent = er.message || 'Não encontramos essa placa.'; hap('erro'); $('#pl-res', c).innerHTML = `<div class="c mt16"><button class="btn sec" id="pl-man2">Digitar os dados do carro</button></div>`; $('#pl-man2', c).onclick = () => formManual(c, t, { placa }); ant = ''; }
     }
     $('#pl-manual', c).onclick = () => formManual(c, t, { placa: normPlaca(inp.value) });
+    $('#pl-foto', c).onclick = () => { const btn = $('#pl-foto', c); escolherFoto(f => comBotao(btn, async () => { $('#pl-dica', c).textContent = 'Lendo a placa na foto…'; try { const r = await post('/ia/placa-foto', { imagem: f.dados }); inp.value = r.placa; inp.dispatchEvent(new Event('input')); } catch (e) { $('#pl-dica', c).textContent = 'Placa Mercosul (ABC1D23) ou antiga (ABC-1234)'; throw e; } })); };
   }
 });
 async function salvarCarro(dados, id) {
@@ -1457,18 +1490,29 @@ T.novoSuporte = p => ({
     c.innerHTML = `<p class="lt-sub">Conte o que está acontecendo. Um mecânico da VG responde aqui no app.</p>
     <div class="rotulo" style="margin-top:4px">O que está acontecendo?</div><div class="g2 pad" id="ns-cat">${CATS_SUP.map(([k, n, i]) => `<button class="opcao ${t.st.categoria === k ? 'on' : ''}" data-v="${k}" style="padding:12px">${ic3(i, { barulho: 'vm', painel: 'la', vazamento: 'ou', freio: 'vm', ar: 'ci', eletrica: 'az', pneu: 'gr', outro: 'rx' }[k] || 'gr', 40)}<b style="font-size:14px;font-weight:700">${n}</b></button>`).join('')}</div>
     ${S.carros.length ? `<div class="rotulo">Qual carro?</div><div class="chips" id="ns-car">${S.carros.map(x => `<button class="chip ${x.id === t.st.carro ? 'on' : ''}" data-v="${h(x.id)}">${h(x.modelo)} · ${h(x.placa)}</button>`).join('')}</div>` : ''}
-    <div class="rotulo">Descreva com suas palavras</div><label class="campo"><textarea id="ns-tx" placeholder="Ex.: um barulho de batida na roda dianteira quando passo em buraco, começou ontem."></textarea></label>
+    <div class="rotulo">Descreva com suas palavras</div><label class="campo"><textarea id="ns-tx" placeholder="Ex.: um barulho de batida na roda dianteira quando passo em buraco, começou ontem."></textarea></label><div id="ns-ia"></div>
     <div class="rotulo" style="margin-top:4px">Dá para rodar com o carro?</div><div class="seg" id="ns-roda"><button class="on" data-v="sim">Sim, está rodando</button><button data-v="nao">Não, está parado</button></div>
     <div class="rotulo">Foto ou vídeo (ajuda muito)</div><label class="anexo campo" style="margin:0 16px"><input type="file" accept="image/*,video/*" id="ns-arq">${ic('camera', 22)}<span id="ns-arq-t">Adicionar foto ou vídeo</span></label>`;
     t.st.roda = 'sim'; segmentado($('#ns-roda', c), v => { t.st.roda = v; });
     const grupo = (id, k) => { const g = $('#' + id, c); g && g.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; $$('[data-v]', g).forEach(x => x.classList.toggle('on', x === b)); t.st[k] = b.dataset.v; hap('sel'); }); };
     grupo('ns-cat', 'categoria'); grupo('ns-car', 'carro');
+    let tIA = 0, ultIA = '';
+    const analisar = async () => {
+      const tx = $('#ns-tx', c).value.trim(), chave = t.st.categoria + '|' + t.st.carro + '|' + tx;
+      if (tx.length < 20 || !t.st.categoria || chave === ultIA) return; ultIA = chave;
+      const box = $('#ns-ia', c); box.innerHTML = `<div class="card ia-card" style="margin:12px 16px 0"><div class="fl" style="gap:10px;align-items:center"><span class="giro"></span><span class="tiny muted">Analisando o que pode ser…</span></div></div>`;
+      try { const r = await post('/ia/diagnostico', { categoria: t.st.categoria, carro: t.st.carro, texto: tx }); if (ultIA !== chave) return; t.st.ia = r.analise; box.innerHTML = cartaoIA(r.analise); }
+      catch (e) { if (ultIA === chave) { box.innerHTML = ''; t.st.ia = null; } }
+    };
+    $('#ns-tx', c).addEventListener('input', () => { clearTimeout(tIA); tIA = setTimeout(analisar, 1600); });
+    $('#ns-cat', c).addEventListener('click', () => { clearTimeout(tIA); tIA = setTimeout(analisar, 700); });
     $('#ns-arq', c).onchange = async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 25e6) return erro(new Error('Arquivo muito grande (máximo 25 MB)')); t.st.anexo = await lerArquivo(f); $('#ns-arq-t', c).innerHTML = /^image/.test(t.st.anexo.tipo) ? `<img src="${t.st.anexo.dados}" alt="">Foto adicionada` : 'Vídeo adicionado'; };
   },
   acao(a, el, t) {
+    if (a === 'agendar') return ACOES.agendar(el);
     if (a !== 'enviar-t') return; const tx = $('#ns-tx', t.el).value.trim();
     if (!t.st.categoria) return erro(new Error('Escolha o que está acontecendo')); if (tx.length < 5) return erro(new Error('Descreva o problema em poucas palavras'));
-    comBotao(el, async () => { const r = await post('/suporte', { categoria: t.st.categoria, carro: t.st.carro, texto: tx, pode_rodar: t.st.roda, anexo: t.st.anexo }); hap('ok'); abrir('atendimento', { id: r.id, novo: 1 }, { substituir: true }); });
+    comBotao(el, async () => { const r = await post('/suporte', { categoria: t.st.categoria, carro: t.st.carro, texto: tx, pode_rodar: t.st.roda, anexo: t.st.anexo, ia: t.st.ia || null }); hap('ok'); abrir('atendimento', { id: r.id, novo: 1 }, { substituir: true }); });
   }
 });
 T.atendimento = p => ({
@@ -2509,6 +2553,31 @@ T.pEquipe = () => ({
     if (a === 'ed-eq') { const u = t.l.find(x => x.id === el.dataset.id); const r = await folha({ titulo: u.nome, html: `<div class="lista">${Object.entries(PAPEIS).map(([k, n]) => `<button class="li sem-ic" data-v="${k}"><span class="tx"><b>${n}</b></span>${u.papel === k ? `<span style="color:var(--vg)">${ic('check', 20, 2.6)}</span>` : ''}</button>`).join('')}</div><div class="pad mt16"><button class="btn ghost full" data-v="cliente" style="color:#ff6d86">Tirar da equipe</button></div>`, montar: (c, f) => c.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) f.fechar(b.dataset.v); }) }); if (r && r !== u.papel) { try { await post('/admin/equipe', { email: u.email, papel: r }); t.render(true); } catch (e) { erro(e); } } }
   }
 });
+const INT_IC = { placa: 'carro', mercadopago: 'pix', google: 'pessoa', facebook: 'pessoa', apple: 'pessoa', email: 'balao', whatsapp: 'whats', android: 'sino', ios: 'sino' };
+const INT_COR = { placa: '#ff9f0a', mercadopago: '#00b1ea', google: '#4285f4', facebook: '#1877f2', apple: '#48484a', email: '#bf5af2', whatsapp: '#25d366', android: '#34c759', ios: '#0a84ff' };
+function folhaIntegracao(g, depois) {
+  const grande = k => ['FCM_SERVICE_ACCOUNT', 'APNS_KEY_P8'].includes(k);
+  folha({
+    titulo: g.nome, alta: true,
+    html: `<p class="pad muted" style="margin:0 4px 14px">${h(g.desc)}</p>${g.chaves.map(k => {
+      const cf = k.origem === 'cloudflare', ph = cf ? 'Definido no painel da Cloudflare' : k.valor && k.secreta ? 'Guardada: ' + k.valor + ' (deixe vazio para manter)' : 'Cole aqui';
+      const at = `data-k="${h(k.k)}" ${cf ? 'disabled' : ''} placeholder="${h(ph)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"`;
+      return `<label class="campo"><span>${h(k.rotulo)}</span>${grande(k.k) ? `<textarea ${at} rows="4"></textarea>` : `<input ${at} ${k.secreta ? 'type="password"' : ''} value="${k.secreta ? '' : h(k.valor)}">`}</label>`;
+    }).join('')}
+    <div class="ia-roda tiny oculto" id="int-res" style="margin:4px 16px 0"></div>
+    <div class="col pad mt12"><button class="btn pri full" id="int-salvar">Salvar e testar</button><button class="btn sec full" id="int-testar">Só testar</button>${g.chaves.some(k => k.origem === 'app') ? '<button class="btn ghost full" id="int-desligar">Desligar esta integração</button>' : ''}</div>`,
+    montar: (c) => {
+      const mostra = r => { const el = $('#int-res', c); el.classList.remove('oculto'); el.style.color = r.ok ? '#5be38a' : '#ffb3c0'; el.innerHTML = `${ic(r.ok ? 'check' : 'alerta', 16, 2.4)}<span>${h(r.msg)}</span>`; hap(r.ok ? 'ok' : 'erro'); };
+      const testar = () => post('/admin/integracoes/testar', { grupo: g.id }).then(mostra);
+      $('#int-salvar', c).onclick = e => comBotao(e.currentTarget, async () => {
+        const valores = {}; $$('[data-k]', c).forEach(i => { if (i.disabled) return; const k = g.chaves.find(x => x.k === i.dataset.k), v = i.value.trim(); if (k && (k.secreta ? v : v !== k.valor)) valores[k.k] = v; });
+        const r = await put('/admin/integracoes', { valores }); g = r.grupos.find(x => x.id === g.id) || g; if (depois) depois(r.grupos); await testar();
+      });
+      $('#int-testar', c).onclick = e => comBotao(e.currentTarget, testar);
+      const d = $('#int-desligar', c); if (d) d.onclick = e => comBotao(e.currentTarget, async () => { const valores = {}; g.chaves.forEach(k => { if (k.origem === 'app') valores[k.k] = ''; }); const r = await put('/admin/integracoes', { valores }); if (depois) depois(r.grupos); fecharFolha(); aviso('Integração desligada', '', { tipo: 'ok' }); });
+    }
+  });
+}
 T.pAjustes = () => ({
   titulo: 'Ajustes da VG', barra: '<button class="btn pri full" data-a="salvar-cfg">Salvar ajustes</button>',
   async montar(c, t) {
@@ -2520,11 +2589,13 @@ T.pAjustes = () => ({
     <div class="rotulo">Contato</div><label class="campo"><span>WhatsApp da VG</span><input id="c-wa" inputmode="tel" value="${h(fmtTel(g.whats))}"></label><label class="campo"><span>Endereço</span><input id="c-end" value="${h(g.endereco)}"></label>
     <div class="rotulo">Equipe</div><div class="lista"><button class="li" data-a="aj-equipe"><span class="ic" style="background:#bf5af2">${ic('pessoas', 18, 2)}</span><span class="tx"><b>Pessoas, acessos e funções</b><span>Quem faz o quê na VG</span></span>${ic('seta', 16)}</button><button class="li" data-a="aj-forn"><span class="ic" style="background:#ff6a2a">${ic('caminhao', 18, 2)}</span><span class="tx"><b>Fornecedores</b><span>Pedidos e cotações pelo WhatsApp</span></span>${ic('seta', 16)}</button><button class="li" data-a="aj-metas"><span class="ic" style="background:#ff2149">${ic('alvo', 18, 2)}</span><span class="tx"><b>Metas do mês</b><span>Faturamento, serviços e equipe</span></span>${ic('seta', 16)}</button></div>
     <div class="rotulo">Integrações</div><div class="lista" id="aj-int"><div class="li sem-ic"><span class="tx"><span>Verificando…</span></span></div></div>
-    <p class="rodape">As chaves ficam guardadas no servidor da VG, nunca no app. A GB9 liga cada uma nas contas da própria VG.</p>`;
-    api('/admin/diagnostico').then(d => { const s = d.social || {}; const it = [['whats', '#25d366', 'WhatsApp oficial da VG', 'Funções da equipe e pedidos a fornecedores', d.whatsapp], ['pix', '#00b1ea', 'Mercado Pago da VG', 'Pix e cartão em até ' + (g.parcelasMax || 1) + 'x', d.mercadoPago && d.cartao], ['carro', '#ff9f0a', 'Consulta pela placa', 'Modelo, ano e cor automáticos', d.placa], ['sino', '#ff2149', 'Avisos no iPhone', 'Notificações da Apple', d.iphone], ['sino', '#30d158', 'Avisos no Android', 'Notificações do Google', d.android], ['pessoa', '#0a84ff', 'Login com Google, Apple e Facebook', [s.google && 'Google', s.apple && 'Apple', s.facebook && 'Facebook'].filter(Boolean).join(', ') || 'Nenhum ligado', s.google && s.apple && s.facebook], ['enviar', '#8e8e93', 'E-mails do app', 'Boas-vindas e recuperação de senha', d.email]]; const box = $('#aj-int', c); if (box) box.innerHTML = it.map(([i, cor, n, sub, ok]) => `<div class="li"><span class="ic" style="background:${cor}">${ic(i, 18, 2)}</span><span class="tx"><b>${n}</b><span>${h(sub)}</span></span><span class="pill ${ok ? 'ok' : 'am'}">${ok ? 'Ligado' : 'A ligar'}</span></div>`).join(''); }).catch(() => { const box = $('#aj-int', c); if (box) box.innerHTML = '<div class="li sem-ic"><span class="tx"><span>Só o administrador vê as integrações.</span></span></div>'; });
+    <p class="rodape">As chaves ficam guardadas no servidor da VG, nunca no celular. Toque numa integração, cole a chave uma vez e o app testa na hora.</p>`;
+    const pintar = gs => { t.ints = gs; const el = $('#aj-int', c); if (el) el.innerHTML = gs.map(g => `<button class="li" data-a="aj-int" data-g="${g.id}"><span class="ic" style="background:${INT_COR[g.id] || '#636366'}">${ic(INT_IC[g.id] || 'chave', 18, 2)}</span><span class="tx"><b>${h(g.nome)}</b><span>${h(g.desc)}</span></span><span class="int-st ${g.ligado ? 'on' : 'off'}">${g.ligado ? 'Ligado' : 'Configurar'}</span></button>`).join(''); };
+    t.pintarInt = pintar; api('/admin/integracoes').then(d => pintar(d.grupos)).catch(() => { const el = $('#aj-int', c); if (el) el.innerHTML = '<div class="li sem-ic"><span class="tx"><span>Não deu para carregar agora.</span></span></div>'; });
     $$('.chave', c).forEach(s => s.onclick = () => { s.classList.toggle('on'); hap('sel'); });
   },
   acao(a, el, t) {
+    if (a === 'aj-int') { const g = (t.ints || []).find(x => x.id === el.dataset.g); if (g) folhaIntegracao(g, gs => t.pintarInt && t.pintarInt(gs)); return; }
     if (['aj-equipe', 'aj-forn', 'aj-metas'].includes(a)) { S.equipeSeg = { 'aj-equipe': 'pessoas', 'aj-forn': 'fornecedores', 'aj-metas': 'metas' }[a]; voltar(); return setTimeout(() => irAba('equipe').then(() => NAV.abas.equipe && NAV.abas.equipe.render(true)), 350); }
     if (a !== 'salvar-cfg') return; const v = id => $('#' + id, t.el).value.trim(), g = t.g;
     const novo = { horarios: { semana: [+v('h-sa'), +v('h-sf')], sabado: [+v('h-ba'), +v('h-bf')] }, capacidade: Math.max(1, +v('h-cap') || 1), servicos: g.servicos.map(s => ({ ...s, ativo: $(`[data-sv="${s.id}"]`, t.el).classList.contains('on') })), frete: { ...g.frete, entrega: +v('f-ent').replace(',', '.') || 0, prazo: v('f-prazo') }, parcelasMax: Math.max(1, Math.min(12, +v('f-par') || 1)), whats: onlyNum(v('c-wa')), endereco: v('c-end') };
@@ -2601,8 +2672,8 @@ const DEMO = (() => {
   const banners = [{ titulo: 'Check-up de freios antes de viajar', texto: 'Agende e pegue a estrada com segurança', selo: 'FIM DE ANO', acao: 'agendar', servico: 'disco', fundo: 'radial-gradient(120% 120% at 90% 10%,#8a0019,#2a0309 50%,#0c0c0e)' }, { titulo: 'Câmbio automático sem trancos', texto: 'Troca do fluido feita por máquina', selo: 'NOVIDADE NA VG', acao: 'agendar', servico: 'cambio', fundo: 'radial-gradient(120% 120% at 90% 10%,#3a3e47,#15161a 55%,#0a0a0c)' }, { titulo: 'Peças com entrega rápida', texto: 'Compre pelo app e receba em casa', selo: 'LOJA VG', acao: 'loja', fundo: 'radial-gradient(120% 120% at 90% 10%,#5a0a16,#1a0408 55%,#0a0a0c)' }];
   const oleoRaw = { car1: { data: addDias(hj, -128), km: 36800, oleo: '5W30 sintético', intervalo_km: 10000, intervalo_meses: 12, filtro: true, na_vg: true, criado: agora - 128 * dia }, car2: { data: addDias(hj, -170), km: 61200, oleo: '15W40 mineral', intervalo_km: 5000, intervalo_meses: 6, filtro: true, na_vg: true, criado: agora - 170 * dia } };
   const carros = [
-    { id: 'car1', uid: 'u1', placa: 'QPB4E21', marca: 'Chevrolet', modelo: 'Onix', versao: 'LT 1.0 Turbo', ano_fab: 2020, ano_modelo: 2021, cor: 'Prata', combustivel: 'Flex', tipo: 'Automóvel', cidade: 'Santarém', uf: 'PA', km: 42310, km_em: agora - 3 * dia, principal: 1, criado: agora - 200 * dia },
-    { id: 'car2', uid: 'vini', placa: 'RXV2G08', marca: 'Toyota', modelo: 'Hilux', versao: 'SRV 2.8 Diesel 4x4', ano_fab: 2022, ano_modelo: 2022, cor: 'Preta', combustivel: 'Diesel', tipo: 'Caminhonete', cidade: 'Santarém', uf: 'PA', km: 65900, km_em: agora - dia, principal: 1, criado: agora - 300 * dia }
+    { id: 'car1', uid: 'u1', placa: 'QPB4E21', marca: 'Chevrolet', modelo: 'Onix', versao: 'LT 1.0 Turbo', fipe_valor: 71890, ano_fab: 2020, ano_modelo: 2021, cor: 'Prata', combustivel: 'Flex', tipo: 'Automóvel', cidade: 'Santarém', uf: 'PA', km: 42310, km_em: agora - 3 * dia, principal: 1, criado: agora - 200 * dia },
+    { id: 'car2', uid: 'vini', placa: 'RXV2G08', marca: 'Toyota', modelo: 'Hilux', versao: 'SRV 2.8 Diesel 4x4', fipe_valor: 229500, ano_fab: 2022, ano_modelo: 2022, cor: 'Preta', combustivel: 'Diesel', tipo: 'Caminhonete', cidade: 'Santarém', uf: 'PA', km: 65900, km_em: agora - dia, principal: 1, criado: agora - 300 * dia }
   ];
   const kmLog = [{ carro: 'car1', km: 36800, criado: agora - 128 * dia }, { carro: 'car1', km: 42310, criado: agora - 3 * dia }];
   const P = (i, nome, marca, cat, preco, est, compat, desc, dest) => ({ id: 'p' + i, nome, marca, categoria: cat, preco, estoque: est, compat, descricao: desc, destaque: !!dest, sku: 'VG' + (1000 + i), fotos: [], ativo: true });
@@ -2718,12 +2789,45 @@ const DEMO = (() => {
   rota('POST', /^\/carros\/([\w]+)\/foto$/, (b, m) => { carros.find(x => x.id === m[1]).foto = b.foto; return ok(); });
   rota('POST', /^\/carros\/([\w]+)\/oleo$/, (b, m) => { const c = carros.find(x => x.id === m[1]) || carros[0]; oleoRaw[c.id] = { data: b.data, km: b.km, oleo: b.oleo, intervalo_km: b.intervalo_km, intervalo_meses: b.intervalo_meses, filtro: b.filtro, na_vg: b.na_vg, criado: Date.now() }; if (b.km > (c.km || 0)) { c.km = b.km; c.km_em = Date.now(); } return ok(); });
   rota('GET', /^\/carros\/([\w]+)\/historico$/, (b, m) => { const c = carros.find(x => x.id === m[1]); const ev = []; const o = oleoRaw[c.id]; if (o) ev.push({ tipo: 'oleo', titulo: 'Troca de óleo · ' + o.oleo, texto: KM(o.km) + ' km' + (o.na_vg ? ' · na VG' : ''), data: dataDe(o.data).getTime() }); ags.filter(a => a.carro === c.id && a.status === 'concluido').forEach(a => ev.push({ tipo: 'servico', titulo: nomeSv(a.servicos), texto: 'Serviço na VG', data: dataDe(a.data).getTime() })); kmLog.filter(k => k.carro === c.id).slice(-3).forEach(k => ev.push({ tipo: 'km', titulo: 'Quilometragem atualizada', texto: KM(k.km) + ' km', data: k.criado })); ev.push({ tipo: 'carro', titulo: 'Carro cadastrado no app', texto: c.placa, data: c.criado }); return ok({ eventos: ev.sort((a, b2) => b2.data - a.data) }); });
-  rota('GET', /^\/placa\/(\w+)$/, (b, m) => { const BASE = [['Toyota', 'Corolla', 'XEi 2.0 Flex', 2020, 2020, 'Branca', 'Flex', 'Automóvel'], ['Fiat', 'Strada', 'Freedom 1.3 Cabine Dupla', 2023, 2023, 'Vermelha', 'Flex', 'Caminhonete'], ['Hyundai', 'HB20', 'Comfort 1.0', 2019, 2019, 'Prata', 'Flex', 'Automóvel'], ['Jeep', 'Compass', 'Longitude 2.0 Diesel 4x4', 2022, 2022, 'Preta', 'Diesel', 'Utilitário'], ['Volkswagen', 'Gol', '1.0 MPI', 2018, 2019, 'Branca', 'Flex', 'Automóvel'], ['Chevrolet', 'Tracker', 'Premier 1.2 Turbo', 2024, 2025, 'Cinza', 'Flex', 'Utilitário'], ['Honda', 'Civic', 'EXL 2.0', 2019, 2019, 'Azul', 'Flex', 'Automóvel']]; const k = [...m[1]].reduce((s, ch) => s + ch.charCodeAt(0), 0) % BASE.length, v = BASE[k]; return ok({ placa: m[1], marca: v[0], modelo: v[1], versao: v[2], ano_fab: v[3], ano_modelo: v[4], cor: v[5], combustivel: v[6], tipo: v[7], cidade: 'Santarém', uf: 'PA' }); });
+  rota('GET', /^\/placa\/(\w+)$/, (b, m) => { const BASE = [['Toyota', 'Corolla', 'XEi 2.0 Flex', 2020, 2020, 'Branca', 'Flex', 'Automóvel', 104870], ['Fiat', 'Strada', 'Freedom 1.3 Cabine Dupla', 2023, 2023, 'Vermelha', 'Flex', 'Caminhonete', 98420], ['Hyundai', 'HB20', 'Comfort 1.0', 2019, 2019, 'Prata', 'Flex', 'Automóvel', 56310], ['Jeep', 'Compass', 'Longitude 2.0 Diesel 4x4', 2022, 2022, 'Preta', 'Diesel', 'Utilitário', 158900], ['Volkswagen', 'Gol', '1.0 MPI', 2018, 2019, 'Branca', 'Flex', 'Automóvel', 44750], ['Chevrolet', 'Tracker', 'Premier 1.2 Turbo', 2024, 2025, 'Cinza', 'Flex', 'Utilitário', 139600], ['Honda', 'Civic', 'EXL 2.0', 2019, 2019, 'Azul', 'Flex', 'Automóvel', 109300]]; const k = [...m[1]].reduce((s, ch) => s + ch.charCodeAt(0), 0) % BASE.length, v = BASE[k]; return ok({ placa: m[1], marca: v[0], modelo: v[1], versao: v[2], ano_fab: v[3], ano_modelo: v[4], cor: v[5], combustivel: v[6], tipo: v[7], cidade: 'Santarém', uf: 'PA', fipe_valor: v[8] }); });
   // ----- suporte -----
   const pubTk = t => ({ ...t, carro: t.carro ? carroTxt(t.carro) : t.carroTxt || '', cliente: U[t.uid].nome, ultima_txt: (msgs.filter(x => x.ticket === t.id).slice(-1)[0] || {}).texto, nao_lidas: 0 });
+  // ----- inteligência (na prévia, respostas de exemplo) -----
+  const IA_EX = {
+    barulho: [['Bieleta da barra estabilizadora', 'Peça da suspensão que, gasta, faz batida seca em buracos.', 'alta'], ['Amortecedor gasto', 'Pode vazar óleo e bater no fim do curso.', 'media'], ['Pivô ou terminal de direção', 'Folga que aparece em lombadas e curvas.', 'baixa']],
+    freio: [['Pastilhas no fim', 'O chiado metálico costuma ser o aviso de desgaste.', 'alta'], ['Disco empenado', 'Faz o pedal e o volante tremerem na frenagem.', 'media'], ['Fluido de freio velho', 'Deixa o pedal mais mole.', 'baixa']],
+    painel: [['Sensor ou bobina de ignição', 'A luz da injeção acende quando o motor falha.', 'media'], ['Bateria fraca', 'Tensão baixa acende várias luzes juntas.', 'media'], ['Nível de óleo baixo', 'Se a luz for a do óleo, pare e confira o nível.', 'baixa']],
+    vazamento: [['Mangueira do radiador', 'Líquido colorido no chão costuma ser do arrefecimento.', 'alta'], ['Retentor ou junta do motor', 'Óleo escuro embaixo do motor.', 'media'], ['Dreno do ar-condicionado', 'Água limpa pingando é normal com o ar ligado.', 'baixa']],
+    ar: [['Pouco gás no sistema', 'O ar sai, mas não gela.', 'alta'], ['Filtro de cabine sujo', 'Pouco vento e cheiro ruim.', 'media'], ['Compressor ou embreagem do compressor', 'Barulho ao ligar o ar.', 'baixa']],
+    eletrica: [['Bateria no fim da vida', 'Partida fraca, principalmente de manhã.', 'alta'], ['Alternador', 'Luz da bateria acesa com o motor ligado.', 'media'], ['Mau contato no terminal', 'Falhas que vêm e vão.', 'baixa']],
+    pneu: [['Desalinhamento', 'O carro puxa para um lado e o pneu gasta torto.', 'alta'], ['Balanceamento', 'Volante vibra em velocidade.', 'media'], ['Calibragem errada', 'Pneu murcho esquenta e gasta mais.', 'media']],
+    outro: [['Avaliação na oficina', 'Com mais detalhes o mecânico chega rápido na causa.', 'media']]
+  };
+  const SV_EX = { barulho: 'diagnostico', freio: 'disco', painel: 'diagnostico', vazamento: 'arrefecimento', ar: 'diagnostico', eletrica: 'diagnostico', pneu: 'alinhamento', outro: 'diagnostico' };
+  rota('POST', /^\/ia\/diagnostico$/, b => { const cs = IA_EX[b.categoria] || IA_EX.outro, grave = ['freio', 'vazamento'].includes(b.categoria); return ok({ analise: { resumo: grave ? 'Pode ser algo que afeta a segurança. Vale avaliar logo.' : 'Parece algo comum e de reparo simples, mas só a avaliação confirma.', causas: cs.map(([nome, explicacao, chance]) => ({ nome, explicacao, chance })), urgencia: grave ? 'alta' : 'media', pode_rodar: grave ? 'com cuidado' : 'sim', servico: SV_EX[b.categoria] || 'diagnostico', dica: grave ? 'Rode devagar e só até a oficina.' : 'Evite buracos e lombadas em velocidade até a avaliação.' } }); });
+  rota('POST', /^\/ia\/placa-foto$/, () => ok({ placa: 'RIX4B21' }));
+  const DICAS_EX = { Onix: [{ titulo: 'Óleo certo no motor turbo', texto: 'No Onix 1.0 Turbo a correia dentada trabalha banhada em óleo. Use só o óleo da especificação do manual e não atrase a troca.' }, { titulo: 'Velas e bobinas', texto: 'Falhas na aceleração costumam vir de velas gastas. Confira o intervalo no manual.' }], Hilux: [{ titulo: 'Filtro de diesel', texto: 'Diesel com água prejudica a bomba e os bicos. Troque o filtro no prazo do manual e drene a água quando o painel pedir.' }, { titulo: 'Arrefecimento no calor', texto: 'Em uso pesado e estrada de chão, confira o radiador com mais frequência.' }] };
+  rota('GET', /^\/ia\/plano\/(\w+)$/, (b, m) => { const c = carros.find(x => x.id === m[1]) || carros[0], auto = /aut|cvt/i.test(c.versao || ''); return ok({ itens: [{ id: 'alinhamento', titulo: 'Alinhamento e balanceamento', quando: 'A cada 10.000 km ou 6 meses', motivo: 'Evita desgaste dos pneus e vibração no volante.', servico: 'alinhamento' }, { id: 'freios', titulo: 'Revisão dos freios', quando: 'A cada 10.000 km', motivo: 'Pastilhas e discos gastos aumentam a distância para parar.', servico: 'disco' }, { id: 'arrefecimento', titulo: 'Limpeza do sistema de arrefecimento', quando: 'A cada 2 anos ou 40.000 km', motivo: 'Radiador sujo é a causa mais comum de superaquecimento.', servico: 'arrefecimento' }, ...(auto ? [{ id: 'cambio', titulo: 'Troca do fluido do câmbio automático', quando: 'A cada 40.000 a 60.000 km', motivo: 'Fluido velho causa trancos.', servico: 'cambio' }] : []), { id: 'filtros', titulo: 'Filtros de ar do motor e do ar-condicionado', quando: 'A cada 10.000 a 15.000 km', motivo: 'Motor respirando bem gasta menos combustível.', servico: 'diagnostico' }], dicas: DICAS_EX[c.modelo] || [], aviso: 'Referência geral. A equipe da VG confirma o que o seu carro precisa.' }); });
+  // ----- integrações (na prévia, de mentira) -----
+  const ch = (k, rotulo, secreta, valor) => ({ k, rotulo, secreta, origem: valor ? 'app' : null, valor: valor || '' });
+  const INTS = [
+    { id: 'placa', nome: 'Consulta pela placa', desc: 'Puxa marca, modelo, versão, ano, cor e valor FIPE pela placa (consultadeplaca.net).', chaves: [ch('PLACA_API_KEY', 'Chave da API (começa com cdp_live_)', true, '••••9Qa1')] },
+    { id: 'mercadopago', nome: 'Mercado Pago da VG', desc: 'Pix e cartão na loja do app. O dinheiro cai direto na conta da VG.', chaves: [ch('MP_ACCESS_TOKEN', 'Access token de produção (APP_USR-…)', true), ch('MP_PUBLIC_KEY', 'Public key (APP_USR-…)', false)] },
+    { id: 'google', nome: 'Entrar com Google', desc: 'Botão "Continuar com o Google" na entrada do app.', chaves: [ch('GOOGLE_CLIENT_ID', 'ID do cliente (termina em .apps.googleusercontent.com)', false)] },
+    { id: 'facebook', nome: 'Entrar com Facebook', desc: 'Botão "Continuar com o Facebook" na entrada do app.', chaves: [ch('FACEBOOK_APP_ID', 'ID do app do Facebook', false)] },
+    { id: 'apple', nome: 'Entrar com Apple', desc: 'Botão "Continuar com a Apple" (exigido no iPhone quando há outros logins).', chaves: [ch('APPLE_CLIENT_ID', 'Services ID (ex.: br.com.vgautocenter.web)', false)] },
+    { id: 'email', nome: 'E-mails do app', desc: 'Boas-vindas, código para trocar a senha e avisos por e-mail (Resend).', chaves: [ch('RESEND_API_KEY', 'Chave da API do Resend (re_…)', true), ch('EMAIL_FROM', 'Remetente, ex.: VG Auto Center <app@vgautocenter.com.br>', false)] },
+    { id: 'whatsapp', nome: 'WhatsApp oficial da VG', desc: 'Funções da equipe e pedidos a fornecedores direto no WhatsApp (API oficial da Meta).', chaves: [ch('WHATSAPP_TOKEN', 'Token permanente', true), ch('WHATSAPP_PHONE_ID', 'ID do número de telefone', false)] },
+    { id: 'android', nome: 'Avisos no Android', desc: 'Notificações no celular Android (Firebase).', chaves: [ch('FCM_SERVICE_ACCOUNT', 'Conteúdo do arquivo JSON da conta de serviço', true)] },
+    { id: 'ios', nome: 'Avisos no iPhone', desc: 'Notificações no iPhone (chave de avisos da Apple).', chaves: [ch('APNS_KEY_P8', 'Conteúdo da chave .p8', true), ch('APNS_KEY_ID', 'Key ID', false), ch('APPLE_TEAM_ID', 'Team ID', false)] }
+  ];
+  const ligar = () => INTS.forEach(g => { g.ligado = (g.id === 'ios' ? g.chaves : g.chaves.slice(0, 1)).every(x => x.valor); }); ligar();
+  rota('GET', /^\/admin\/integracoes$/, () => ok({ grupos: INTS }));
+  rota('PUT', /^\/admin\/integracoes$/, b => { for (const [k, v] of Object.entries(b.valores || {})) for (const g of INTS) { const x = g.chaves.find(y => y.k === k); if (x) { x.valor = v ? (x.secreta ? '••••' + String(v).slice(-4) : v) : ''; x.origem = v ? 'app' : null; } } ligar(); return ok({ grupos: INTS }); });
+  rota('POST', /^\/admin\/integracoes\/testar$/, b => { const g = INTS.find(x => x.id === b.grupo); return ok(g && g.ligado ? { ok: true, msg: 'Conectado (na prévia é só uma simulação).' } : { ok: false, msg: 'Falta colar a chave.' }); });
   rota('GET', /^\/suporte$/, () => ok({ tickets: tickets.filter(t => t.uid === eu).sort((a, b) => b.atualizado - a.atualizado).map(pubTk) }));
-  rota('POST', /^\/suporte$/, b => { const t = { id: id('t'), uid: eu, carro: b.carro, categoria: b.categoria, texto: b.texto, pode_rodar: b.pode_rodar, status: 'aberto', criado: Date.now(), atualizado: Date.now() }; tickets.push(t); msgs.push({ id: id('m'), ticket: t.id, uid: eu, texto: b.texto, anexo: b.anexo && b.anexo.dados, anexo_tipo: b.anexo && b.anexo.tipo, criado: Date.now() }); setTimeout(() => { msgs.push({ id: id('m'), ticket: t.id, uid: 'vini', equipe: 1, texto: `Oi, ${primeiroNome(U[eu].nome)}! Recebemos aqui na VG. ${b.pode_rodar === 'nao' ? 'Como o carro está parado, podemos combinar o guincho ou ir até você.' : 'Pode rodar com cuidado por enquanto.'} Quer que eu reserve um horário para avaliação ainda hoje?`, criado: Date.now() }); t.status = 'respondido'; t.atualizado = Date.now(); notificar(eu, 'A VG respondeu seu atendimento', 'Toque para ver a resposta da equipe.', 'suporte:' + t.id); }, 7000); return ok({ id: t.id }); });
-  rota('GET', /^\/suporte\/(\w+)$/, (b, m, q) => { const t = tickets.find(x => x.id === m[1]); const desde = +q.get('desde') || 0; return ok({ ticket: pubTk(t), msgs: msgs.filter(x => x.ticket === t.id && x.criado > desde).map(x => ({ ...x, eu: x.uid === eu, nome: x.equipe ? (U[x.uid].nome + ' · VG') : U[x.uid].nome })) }); });
+  rota('POST', /^\/suporte$/, b => { const t = { id: id('t'), uid: eu, carro: b.carro, categoria: b.categoria, texto: b.texto, pode_rodar: b.pode_rodar, status: 'aberto', criado: Date.now(), atualizado: Date.now() }; tickets.push(t); msgs.push({ id: id('m'), ticket: t.id, uid: eu, texto: b.texto, anexo: b.anexo && b.anexo.dados, anexo_tipo: b.anexo && b.anexo.tipo, criado: Date.now() }); if (b.ia) msgs.push({ id: id('m'), ticket: t.id, uid: null, equipe: 1, texto: 'Pré-análise automática do app (a equipe confirma na avaliação):\n' + (b.ia.resumo || '') + '\nPossíveis causas:\n' + (b.ia.causas || []).map(x => '• ' + x.nome).join('\n'), criado: Date.now() + 1 }); setTimeout(() => { msgs.push({ id: id('m'), ticket: t.id, uid: 'vini', equipe: 1, texto: `Oi, ${primeiroNome(U[eu].nome)}! Recebemos aqui na VG. ${b.pode_rodar === 'nao' ? 'Como o carro está parado, podemos combinar o guincho ou ir até você.' : 'Pode rodar com cuidado por enquanto.'} Quer que eu reserve um horário para avaliação ainda hoje?`, criado: Date.now() }); t.status = 'respondido'; t.atualizado = Date.now(); notificar(eu, 'A VG respondeu seu atendimento', 'Toque para ver a resposta da equipe.', 'suporte:' + t.id); }, 7000); return ok({ id: t.id }); });
+  rota('GET', /^\/suporte\/(\w+)$/, (b, m, q) => { const t = tickets.find(x => x.id === m[1]); const desde = +q.get('desde') || 0; return ok({ ticket: pubTk(t), msgs: msgs.filter(x => x.ticket === t.id && x.criado > desde).map(x => ({ ...x, eu: x.uid === eu, nome: x.equipe ? (x.uid ? U[x.uid].nome + ' · VG' : 'Assistente VG') : U[x.uid].nome })) }); });
   rota('POST', /^\/suporte\/(\w+)\/mensagens$/, (b, m) => { const t = tickets.find(x => x.id === m[1]); const eq = !!b.equipe && ['admin', 'equipe'].includes(U[eu].papel); msgs.push({ id: id('m'), ticket: t.id, uid: eu, equipe: eq ? 1 : 0, texto: b.texto, anexo: b.anexo && b.anexo.dados, anexo_tipo: b.anexo && b.anexo.tipo, criado: Date.now() }); t.status = eq ? 'respondido' : 'aberto'; t.atualizado = Date.now(); return ok(); });
   rota('POST', /^\/admin\/suporte\/(\w+)\/status$/, (b, m) => { tickets.find(x => x.id === m[1]).status = b.status; return ok(); });
   // ----- agenda -----
